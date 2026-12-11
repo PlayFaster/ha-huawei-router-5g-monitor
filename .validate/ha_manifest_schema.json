@@ -56,7 +56,7 @@
       "type": "boolean"
     },
     "connectivity": {
-      "description": "How the integration connects to its devices or services (for example `zigbee` or `cloud`). hassfest only warns a custom integration about an unknown value.",
+      "description": "How the integration connects to its devices or services (for example `zigbee` or `cloud`). hassfest only warns a custom integration about an unknown value; HACS rejects values missing from its own list in its generated data (hacs/integration #5705).",
       "items": {
         "pattern": "^[a-z0-9_]+$",
         "type": "string"

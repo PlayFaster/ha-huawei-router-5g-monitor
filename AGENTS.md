@@ -5,6 +5,8 @@ This file provides guidance to AI coding agents when working with code in this r
 > **Read the shared conventions first:** `.shared/dev_std/agent_conventions.md` — commands (tests, lint, mypy, validation), the Windows-host `docker exec` workflow, devcontainer access, HAB/MCP for interrogating the running HA instance, the post-modification SCOPE table, code conventions, and the markdown/Python rules. That file is the single source of truth for everything shared across the integration projects; this file covers only what is specific to **ha-huawei-router-5g-monitor**.
 >
 > **[!] Note:** If you edit files inside directory junctions (`.notes/` or `.shared/`), do not run container validation on them. Validate them on the Windows host from the `shared/` folder.
+>
+> **IQS and Pylint:** how a Pylint message relates to an IQS rule, which messages `exempt` silences, and where a suppression for a rule decision goes are in `.shared/iqs/info/iqs_pylint_reference.md`. A rule-linked message is not suppressed inline; `iqs_findings_triage.md` decides it.
 
 ---
 
@@ -253,7 +255,7 @@ Standard for all integration projects — see shared conventions §3 (`.shared/d
 **Nothing is recorded here, and nothing should be.** This project's open work lives in `.notes/todo.md`, `.notes/tasks/`, the cross-project chore register, the cross-project queue and [`docs/ROADMAP.md`](docs/ROADMAP.md). One command reads all of them, from `dev-workbench/`:
 
 ```bash
-uv run python scripts/check_queue_format.py --open ha-huawei-router-5g-monitor
+uv run python workbench/check_queue_format.py --open ha-huawei-router-5g-monitor
 ```
 
 **Which one a new item belongs in, and how to add, check and close it, is `issue_tracking_workflow.md` (`.shared/issues/issue_tracking_workflow.md`)** — authoritative, with the summary at shared conventions §8 (`.shared/dev_std/agent_conventions.md`).

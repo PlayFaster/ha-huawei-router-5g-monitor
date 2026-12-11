@@ -15,11 +15,29 @@ Forward plans, deferred decisions, and declined directions for the Huawei 5G Rou
 
 ---
 
+## To Be Done
+
+### Add a VoIP sub-device with existing and new voice fields
+
+A Voice sub-device, created only on routers with a VoIP phone line, showing whether the line is registered with the provider, whether VoIP is enabled, the line's number and provider details and call waiting.
+
+### Add Additional Sensors
+
+Show the router's firmware update state and whether an update is available, show the 5G Mode setting, move six connection entities to the Signal sub-device as in the ZTE integration, describe the SIM lock sensor correctly, and show each client's link speed, Wi-Fi band and router name on its tracker, using data the integration already reads.
+
+### Add Sensors Complex/Direct Read
+
+Show the SIM's PIN state and remaining PIN and PUK attempts, the router's bridge mode, DMZ and NAT mode settings, and the date of the last firmware update, each of which needs a router read the integration does not make today.
+
+### Option to enable or disable new client trackers by default
+
+A user setting (EntityCategory.CONFIG switch on the Clients sub-device, persisted to ConfigEntry.options, default On) that decides whether a client tracker created for a newly seen client starts enabled or disabled, so the integration keeps its current behavior on Home Assistant 2026.11, where new client trackers start disabled; three parked client-tracking tasks bear on its design.
+
 ## Maybe
 
 ### 5G Mode select, and a sensor to read it back
 
-A select for 5G Mode (SA+NSA, NSA, SA) and a sensor reading it back, from the networkOption field of the already-polled net/net-mode, which the web interface mining identified on 2026-10-24.
+A select for 5G Mode (SA+NSA, NSA, SA), written to networkOption in net/net-mode while Preferred network mode is Auto, on the Signal sub-device; the read-back sensor is built in add_additional_sensors.md.
 
 ### New device alert
 
@@ -33,9 +51,9 @@ Switches for the router's "5 GHz preferred" and "Wi-Fi band aggregation (MLO)" s
 
 ### Router Ethernet mode support
 
-Behavior on a Huawei router that takes its internet from its WAN Ethernet port and has no cellular link: setup succeeds, cellular entities read unknown without raising, health reports no spurious drift, and cellular endpoints are not polled.
+Behavior on a Huawei router that takes its internet from its WAN Ethernet port, in two modes: Ethernet only, where cellular entities read unknown without raising and cellular endpoints are not polled, and Ethernet primary with cellular standby, where cellular entities stay live and the active uplink is reported; health reports no spurious drift in either.
 
-**Reason:** A Huawei router can take its internet from its WAN Ethernet port instead of a cellular link.
+**Reason:** For the blocker above, the H165-383 status reads are now available and decoded.
 
 ## Parked
 

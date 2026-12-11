@@ -47,6 +47,7 @@ A Home Assistant integration for **Huawei 5G/LTE Routers** providing Signal Stat
   - [🤝 Contributors \& Acknowledgements](#-contributors--acknowledgements)
   - [🔀 Other Options](#-other-options)
   - [📄 License](#-license)
+  - [🧩 Other Home Assistant Projects by PlayFaster](#-other-home-assistant-projects-by-playfaster)
 
 ## 🔧 Compatibility & Tested Devices
 
@@ -2464,13 +2465,17 @@ Support and updates are provided on a **"best-effort"** basis only. While I use 
 
 This integration stands on the shoulders of several excellent open-source projects:
 
-- 🙏 **Home Assistant Core — Huawei LTE Integration** (@scop, @fphammerle, @joostlek, and contributors): The architectural foundation this component builds upon. The core integration is the right choice for most users — this component extends it for a specific niche. A huge thanks for the years of work that went into it.
+- 🙏 **Home Assistant Core [Huawei LTE Integration](https://www.home-assistant.io/integrations/huawei_lte/)** (@scop, @fphammerle, @joostlek, and contributors): The built-in integration for Huawei LTE and 5G routers, and the architectural foundation this component builds upon. The core integration is the right choice for most users; this component extends it for a specific niche. A huge thanks for the years of work that went into it.
 
-- 🙏 **[huawei-lte-api](https://github.com/Salamek/huawei-lte-api)** (@Salamek and contributors): The underlying API library that does the heavy lifting of communicating with Huawei hardware. None of this would be possible without it.
+- 🙏 **[huawei-lte-api](https://github.com/Salamek/huawei-lte-api)** (@Salamek and contributors): The Python library for the Huawei router API, which does the heavy lifting of communicating with the hardware. None of this would be possible without it.
 
-- 🙏 **[huawei_lte_extended](https://github.com/william-aqn/huawei_lte_extended)** (@william-aqn): The expanded SMS functionality in this integration is based on this work. If SMS features are what you need, this component paired with the core integration is an excellent option.
+- 🙏 **[huawei_lte_extended](https://github.com/william-aqn/huawei_lte_extended)** (@william-aqn): An add-on to the core integration with SMS inbox sensors and SMS services. The expanded SMS functionality in this integration is based on this work. If SMS features are what you need, this component paired with the core integration is an excellent option.
 
-- **Personal prior work**: The structure and integration architecture draw on my own custom components for [TP-Link 5G](https://github.com/PlayFaster/ha-tplink-router-5g-monitor) and [ZTE 5G](https://github.com/PlayFaster/ha-zte-router-5g-monitor) routers.
+- 🙏 **[hass-huawei-lte](https://github.com/Muxee4ka/hass-huawei-lte)** (@Muxee4ka): A version of the core integration with incoming SMS events. It showed how to raise an event for each new SMS, including messages that arrive while Home Assistant is stopped.
+
+- 🙏 **[ha-huawei-lte](https://github.com/antibill51/ha-huawei-lte)** (@antibill51): A version of the core integration with extended SMS handling. Insight into decoding SMS text and remembering which endpoints a router does not support.
+
+- **Personal prior work**: The structure and integration architecture draw on my own custom components [ZTE 5G](https://github.com/PlayFaster/ha-zte-router-5g-monitor) , [UniFi Network Monitor](https://github.com/PlayFaster/ha-unifi-network-monitor) , [WiFi SSID](https://github.com/PlayFaster/ha-wifi-ssid-monitor) and [TP-Link 5G](https://github.com/PlayFaster/ha-tplink-router-5g-monitor) Monitors.
 
 - 🤖 This project was developed with the assistance of AI to ensure code quality and adherence to best practices.
 
@@ -2488,6 +2493,15 @@ Depending on your specific hardware, deployment setup, or preferred feature set,
 - 💬 **[`william-aqn/huawei_lte_extended`](https://github.com/william-aqn/huawei_lte_extended)** by @william-aqn  
   _Best for:_ Users who are happily running the official HA Core Huawei LTE integration but wish to augment it with expanded SMS inbox sensors and dedicated SMS management services.
 
+- 📩 **[`Muxee4ka/hass-huawei-lte`](https://github.com/Muxee4ka/hass-huawei-lte)** by @Muxee4ka  
+  _Best for:_ Users who want the core integration's features plus an event for each incoming SMS, with services to mark messages read or delete them.
+
+- 📨 **[`antibill51/ha-huawei-lte`](https://github.com/antibill51/ha-huawei-lte)** by @antibill51  
+  _Best for:_ Users who want the core integration's features with extended SMS handling, including received-SMS events, purge and draft-resend services.
+
+- 🏠 **[Hua4GMon](https://github.com/Sp0Xik/Hua4GMon)** by @Sp0Xik
+  _Best for:_ Users who want a Windows and Android app for aligning a router's antenna.
+
 - 🌐 **[`vmakeev/huawei_mesh_router`](https://github.com/vmakeev/huawei_mesh_router)** by @vmakeev  
   _Best for:_ Huawei Landline Wi-Fi Mesh and WS-Series Routers (WS5200, AX3, AX3 Pro, WiFi Mesh 3/7). Specialized for LAN/Wi-Fi connected client tracking, guest Wi-Fi control, and mesh node discovery.
 
@@ -2504,4 +2518,16 @@ This project is licensed under the Apache License, Version 2.0. See [LICENSE](LI
 
 ---
 
+⭐ **Find this useful?** Please consider starring the repository on GitHub — it helps other Home Assistant users discover it.
+
 💬 **Questions or Issues?** Visit the [GitHub repository](https://github.com/PlayFaster/ha-huawei-router-5g-monitor).
+
+## 🧩 Other Home Assistant Projects by PlayFaster
+
+| Project | Description |
+| :--- | :--- |
+| [UniFi Network Monitor](https://github.com/PlayFaster/ha-unifi-network-monitor) | WAN data usage, speedtests, latency, load balancing, and rogue AP alerts for UniFi Gateways |
+| [Huawei Router 5G Monitor](https://github.com/PlayFaster/ha-huawei-router-5g-monitor) | **[THIS REPO]** 5G/LTE signal stats, data projections, connected clients, and SMS management |
+| [ZTE Router 5G Monitor](https://github.com/PlayFaster/ha-zte-router-5g-monitor) | 5G/LTE signal stats (RSRP, SINR, SNR), data projections, and SMS management for ZTE CPEs |
+| [WiFi SSID Monitor](https://github.com/PlayFaster/ha-wifi-ssid-monitor) | Nearby WiFi SSID scanner, rogue AP alerts, and smart-device setup AP detection |
+| [Very Dark Black HA Theme](https://github.com/PlayFaster/very-dark-black-ha-theme) | Pure-black / AMOLED dark mode theme with bold accent color variants |

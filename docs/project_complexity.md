@@ -1,6 +1,6 @@
 # Project Complexity & Health: ha-huawei-router-5g-monitor
 
-**Last Measured:** 2026-11-16T19:45:13.726034+00:00 · **Release:** `1.2.4` · **Dev Version:** `1.2.4-dev19`
+**Last Measured:** 2026-12-11T15:21:11.292847+00:00 · **Release:** `1.2.4` · **Dev Version:** `1.2.5-dev1`
 
 ## 1. Executive Summary
 
@@ -12,7 +12,7 @@
 | **Danger Routines ($\ge 20$)** | **0** | Zero tolerance (refactor or decompose) |
 | **Elevated Routines ($10–19$)** | **8** | Monitor closely; candidate for cleanup |
 | **Mean Routine Length** | **13.4 code lines** | Target $\le 15$ code lines ideal |
-| **Largest Routine Length** | **109 code lines** | `_async_update_data` in `coordinator.py` (Target $\le 40$ ideal, $> 80$ warn, $> 150$ fail) |
+| **Largest Routine Length** | **109 code lines** | `_async_update_data` in `custom_components/huawei_router_5g/coordinator.py` (Target $\le 40$ ideal, $> 80$ warn, $> 150$ fail) |
 | **Routines > 80 Code Lines** | **3** | Candidate for functional decomposition |
 | **Largest Module** | **2,470 code lines** | `sensor.py` (Warn $> 1,500$ code lines module bloat) |
 | **Modules > 1,500 Code Lines** | **1** | Candidate for module decomposition |
@@ -26,11 +26,11 @@
 | **Static Entities** | **169 entities** | Scale indicator (`all_sensors.md`) |
 | **Platform SLOC / Entity** | **23.5 lines/entity** | Target 20 – 45 lines/entity declarative efficiency |
 | **Test-to-Source Ratio** | **1.82×** | 15,764 test lines ($\ge 1.5×$ recommended) |
-| **Pytest Coverage** | **100%** | 1580 tests executed |
-| **Test Decision Density** | **1.66 tests/branch** | 1580 tests across 950 branches (Target $\ge 0.80$ · Strong regression depth) |
+| **Pytest Coverage** | **100%** | 1546 tests executed |
+| **Test Decision Density** | **1.63 tests/branch** | 1546 tests across 950 branches (Target $\ge 0.80$ · Strong regression depth) |
 | **Assertion Completeness** | **100.0%** | 1166 test functions, 0 unasserted (`test_assertions.txt`) |
 | **Dynamic Sequence Depth** | **30 consecutive polls** | Deepest test lifecycle without stubbed seams (`test_depth.txt`) |
-| **Pytest Duration** | **412.85s** | Full test suite wall-clock execution time |
+| **Pytest Duration** | **324.08s** | Full test suite wall-clock execution time |
 
 ## 2. High Complexity Routines ($\ge 10$)
 

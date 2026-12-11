@@ -13,10 +13,12 @@ All changes to this project will be documented in this file. This is the detaile
 > 3. **Voice & Register**: Direct, objective systems engineering prose (US spelling).
 > 4. **Granular Bumps Invariance**: Dependency updates must use individual bullets (`- **Validate Bump**: Update <pkg> from <v1> to <v2>`). Never collapse or summarize multiple bumps into one prose sentence.
 > 5. **Standard Headings Only (`CF-201`)**: Open with `### Summary`, then use only: Added, Changed, Fixed, Removed, Security, Deprecated, Bumps, Tests, Verified, Notes, Documentation, Deferred, Declined, Known, Records. Never invent synonyms.
+> 6. **Problem-First Summary (`CF-203`)**: The `### Summary` opens with what was wrong or missing and why the change was made, then what changed. A bump-only entry or a release entry (`Release:` or `Release -` in its title) is excepted.
 
 ---
 
 - [Internal Detailed Changelog: Huawei Router 5G Monitor](#internal-detailed-changelog-huawei-router-5g-monitor)
+  - [\[1.2.5-dev1\] - 2026-12-11 - Toolchain, CI, Compatibility \& Documentation: Shared Sync, Pylint HA Checks, and HA 2026.12 Ledger](#125-dev1---2026-12-11---toolchain-ci-compatibility--documentation-shared-sync-pylint-ha-checks-and-ha-202612-ledger)
   - [\[1.2.4\] - 2026-11-16 - Release: Firmware Update \& Network History, SMS Events, and Setup \& Reboot Resilience](#124---2026-11-16---release-firmware-update--network-history-sms-events-and-setup--reboot-resilience)
   - [\[1.2.4-dev19\] - 2026-11-16 - Public Release Notes, Capabilities Dossier, and Sensor Review Reconciliation](#124-dev19---2026-11-16---public-release-notes-capabilities-dossier-and-sensor-review-reconciliation)
   - [\[1.2.4-dev18\] - 2026-11-16 - Documentation: Marketplace README Structure and Verified 2026.11 Steps](#124-dev18---2026-11-16---documentation-marketplace-readme-structure-and-verified-202611-steps)
@@ -225,6 +227,40 @@ All changes to this project will be documented in this file. This is the detaile
   - [Document Audit Status](#document-audit-status)
 
 ---
+
+## [1.2.5-dev1] - 2026-12-11 - Toolchain, CI, Compatibility & Documentation: Shared Sync, Pylint HA Checks, and HA 2026.12 Ledger
+
+### Summary
+
+After the `1.2.4` release, shared workbench tooling evolved through `dev-workbench` (`[v309]`–`[v346]`) and Home Assistant `2026.12` compatibility audits introduced new deprecations and documentation updates, leaving 16 uncommitted files in the working tree without a changelog record. This entry reconciles the synced CI workflows, Ruff/Pylint/schema validation configs, granular dependency bumps, `HAC-*` compatibility ledger updates, and refreshed README and roadmap documentation.
+
+### Added
+
+- **Pylint HA Core Validation (`.validate/pylint_ha.toml`, `.vscode/tasks.json`, `.validate/version_matrix.json`)**: Added shared `pylint-home-assistant` configuration and `Pylint: Check (Code)` / `Pylint: Check (Tests)` tasks synced from `dev-workbench` (`[v334]`).
+- **Social Preview Asset (`.github/images/huawei_5g_social_preview.png`)**: Added repository social preview image.
+
+### Changed
+
+- **Validation Configs & Schemas (`.validate/pyproject_common.toml`, `.validate/ha_manifest_schema.json`, `.validate/schema_timestamp.txt`, `.vscode/tasks.json`)**: Synced unified validation tasks, bumped Ruff `required-version` to `>=0.17.6`, updated `ha_manifest_schema.json` `connectivity` guidance for HACS `#5705`, and bumped `schema_timestamp.txt` from `2026-11-13` to `2026-12-08`.
+
+### Bumps
+
+- **CI Bump**: Update shared workflows (`codeql.yml`, `release.yaml`, `validate.yaml`) from `v2.0.19` (`0c410f3`) to `v2.0.21` (`377ce91`).
+- **Validate Bump**: Update `ruff` from `0.17.4` to `0.17.6` (`.pre-commit-config.yaml`, `.validate/pyproject_common.toml`, `.validate/requirements_test.txt`, `.validate/version_matrix.json`).
+- **Validate Bump**: Update `zizmor` from `1.32.0` to `1.33.1` (`.pre-commit-config.yaml`, `.validate/version_matrix.json`).
+- **Validate Bump**: Update `check-jsonschema` from `0.39.0` to `0.40.0` (`.validate/requirements_test.txt`, `.validate/version_matrix.json`).
+- **Validate Bump**: Update `mutmut` from `3.8.1` to `3.10.0` (`.validate/requirements_test.txt`, `.validate/version_matrix.json`).
+- **Validate Bump**: Update `hypothesis` from `6.170.15` to `6.173.0` (`.validate/requirements_test.txt`, `.validate/version_matrix.json`).
+- **Validate Bump**: Add `asteroid` `4.3.4` (`.validate/version_matrix.json`).
+- **Validate Bump**: Add `pylint` `4.1.5` (`.validate/version_matrix.json`).
+- **Validate Bump**: Add `pylint-home-assistant` (`derived`, `.validate/version_matrix.json`).
+- **Validate Bump**: Add `pylint-per-file-ignores` `4.0.0` (`.validate/version_matrix.json`).
+
+### Documentation
+
+- **HA 2026.12 Compatibility (`docs/ha_compatibility.md`)**: Updated `HAC-002` (`DeviceInfo` dict access deprecated `2026.12`, removal `2027.12`), added `HAC-020` (`UpdateFailedUnreachable`, queued in `log_an_outage_once_in_every_project.md`), and recorded ledger entries `v1.5.8`–`v1.5.11` (`tested against 2026.12.0`).
+- **Project Cross-Links & Agent Guidance (`README.md`, `AGENTS.md`)**: Added the `Other Home Assistant Projects by PlayFaster` table and core integration link to `README.md`, added the `IQS and Pylint` reference to `AGENTS.md`, and updated `check_queue_format.py` path to `workbench/check_queue_format.py`.
+- **Generated Roadmap (`docs/ROADMAP.md`)**: Regenerated `To Be Done`, `Maybe`, and `Router Ethernet mode support` entries from the task queues.
 
 ## [1.2.4] - 2026-11-16 - Release: Firmware Update & Network History, SMS Events, and Setup & Reboot Resilience
 
